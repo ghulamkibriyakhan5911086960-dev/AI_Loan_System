@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker
-
+from app.database.base import Base
 
 # find the backend directories
 
@@ -18,7 +18,7 @@ load_dotenv(BASE_DIR / ".env")
 
 DATABASE_URL = URL.create(
     drivername="postgresql+psycopg",
-    username="DB_USER",
+    username="postgres",
     password=os.getenv("DB_PASSWORD"),
     host=os.getenv("DB_HOST"),
     port=int(os.getenv("DB_PORT","5432")),
@@ -37,3 +37,14 @@ SessionLocal = sessionmaker(
     autoflush= True,
     bind=engine
 )
+# create database dependency
+
+def get_db():
+
+    db = SessionLocal()
+
+    try:
+        yield db
+
+    finally:
+        db.close()
