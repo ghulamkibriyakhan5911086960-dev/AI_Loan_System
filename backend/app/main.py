@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 
-from app.routes import prediction
+from app.routes import prediction,auth
 
 
 app = FastAPI(
@@ -13,6 +13,7 @@ app = FastAPI(
 
 # Register prediction router
 app.include_router(prediction.router)
+app.include_router(auth.router)
 
 
 @app.get("/")
