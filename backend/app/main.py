@@ -1,7 +1,7 @@
-
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from app.routes import prediction,auth
+from app.routes import prediction, auth
 
 
 app = FastAPI(
@@ -11,7 +11,17 @@ app = FastAPI(
 )
 
 
-# Register prediction router
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# Register API routers
 app.include_router(prediction.router)
 app.include_router(auth.router)
 

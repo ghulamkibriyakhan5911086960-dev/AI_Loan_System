@@ -1,13 +1,14 @@
 from fastapi import APIRouter,Depends,HTTPException,status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from app.core.dependencies import get_current_user
 
 from app.database.connection import get_db
 from app.database.models import User
 
 from app.schemas.user import (
 
-    UserRegistr,
+    UserRegister,
     UserLogin,
     UserResponse,
     TokenResponse
@@ -23,18 +24,18 @@ from app.core.security import (
 # Create authentication router 
 
 router = APIRouter(
-    prefix="/Api/v1/auth",
+    prefix="/api/v1/auth",
     tags= ["Authentication"]
     )
 
 @router.post(
-    "/regester",
+    "/register",
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED
 )
 
 def regester_user(
-    user_data : UserRegistr,
+    user_data : UserRegister,
     db : Session = Depends(get_db)
 ):
 
@@ -53,7 +54,7 @@ def regester_user(
             detail="An Account with the same mail alrsdy exists !"
         )
 
-    hashed_password = hash_password()
+    hashed_password = hash_password(user_data.password)
 
     # Crate a new user 
 
@@ -83,7 +84,7 @@ def login_user(
     # find user in database
 
     user = db.scalar(
-        select(user).where(user.email == email)
+        select(User).where(User.email == email)
     )
 
     # check email and password
@@ -108,3 +109,11 @@ def login_user(
         "access_token" : access_token,
         "token_type" : "bearer"
     }
+
+@router.get ("/me", response_model = UserResponse )
+
+def  get_my_profile(
+    current_user : User = Depends(get_current_user)
+):
+
+    return current_user

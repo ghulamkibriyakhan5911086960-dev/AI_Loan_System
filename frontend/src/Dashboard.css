@@ -1,0 +1,401 @@
+
+/* MAIN DASHBOARD */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #080d17;
+  color: #ffffff;
+}
+
+
+/* HEADER */
+
+.dashboard-header {
+  min-height: 85px;
+  padding: 15px 5%;
+  background: #101827;
+  border-bottom: 1px solid #25344b;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.dashboard-logo {
+  width: 45px;
+  height: 45px;
+  background: #2563eb;
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.dashboard-brand h1 {
+  font-size: 23px;
+}
+
+.dashboard-brand h1 span {
+  color: #3b82f6;
+}
+
+.dashboard-brand p {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+.logout-button {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  color: #fca5a5;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.logout-button:hover {
+  background: #3b1720;
+}
+
+
+/* MAIN CONTENT */
+
+.dashboard-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 35px auto;
+}
+
+.dashboard-heading {
+  margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.dashboard-heading p {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+
+/* DASHBOARD CARDS */
+
+.dashboard-card {
+  background: #101827;
+  border: 1px solid #25344b;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 25px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h3 {
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+
+/* LOAN FORM */
+
+.loan-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-page .form-group {
+  margin-bottom: 0;
+}
+
+.dashboard-page .form-group label {
+  display: block;
+  color: #dbeafe;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.dashboard-page .form-group input,
+.dashboard-page .form-group select {
+  width: 100%;
+  padding: 13px 14px;
+
+  background: #080f1c;
+  border: 1px solid #334155;
+  border-radius: 8px;
+
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.dashboard-page .form-group input::placeholder {
+  color: #64748b;
+}
+
+.dashboard-page .form-group input:focus,
+.dashboard-page .form-group select:focus {
+  border-color: #3b82f6;
+}
+
+.dashboard-page .form-group select option {
+  background: #101827;
+  color: #ffffff;
+}
+
+
+/* PREDICTION BUTTON */
+
+.predict-button {
+  width: 100%;
+  margin-top: 27px;
+  padding: 15px;
+
+  background: #2563eb;
+  border: none;
+  border-radius: 9px;
+
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.predict-button:hover {
+  background: #1d4ed8;
+}
+
+.predict-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ERROR MESSAGE */
+
+.dashboard-error {
+  margin-top: 18px;
+  padding: 12px;
+
+  background: #3b1720;
+  border: 1px solid #7f1d1d;
+  border-radius: 8px;
+
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+
+/* PREDICTION RESULT */
+
+.result-card {
+  border-color: #2563eb;
+}
+
+.prediction-status {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.approved {
+  background: #123b2d;
+  color: #86efac;
+}
+
+.rejected {
+  background: #3b1720;
+  color: #fca5a5;
+}
+
+.result-card h4 {
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #dbeafe;
+}
+
+.probability-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.probability-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 16px;
+  background: #080f1c;
+  border: 1px solid #25344b;
+  border-radius: 8px;
+}
+
+.probability-item span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.probability-item strong {
+  color: #60a5fa;
+  font-size: 15px;
+}
+
+.prediction-notice {
+  margin-top: 20px;
+  padding: 13px;
+  background: #17253a;
+  border-radius: 8px;
+  color: #93c5fd;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* APPLICATION HISTORY */
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.refresh-button {
+  padding: 9px 16px;
+  background: #172c4d;
+  border: 1px solid #2563eb;
+  border-radius: 7px;
+  color: #93c5fd;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.refresh-button:hover {
+  background: #1e3a6a;
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.history-table th {
+  padding: 15px;
+  background: #080f1c;
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-table td {
+  padding: 15px;
+  border-bottom: 1px solid #25344b;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.history-table tr:hover td {
+  background: #172033;
+}
+
+.history-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.empty-message {
+  color: #94a3b8;
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+
+/* FOOTER */
+
+.dashboard-footer {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 11px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+  .dashboard-container {
+    width: 94%;
+    margin: 25px auto;
+  }
+
+  .dashboard-card {
+    padding: 20px 15px;
+  }
+
+  .loan-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .probability-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 23px;
+  }
+
+  .history-heading {
+    align-items: flex-start;
+  }
+
+  .history-table th,
+  .history-table td {
+    padding: 12px;
+  }
+
+}
