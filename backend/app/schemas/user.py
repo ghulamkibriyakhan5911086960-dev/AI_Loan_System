@@ -4,7 +4,7 @@ from pydantic import BaseModel,EmailStr,ConfigDict,Field
 
 
 # Data need for user regestratiopn
-def UserRegistr(BaseModel):
+class UserRegister(BaseModel):
 
     full_name: str = Field (
         min_length=2,
@@ -22,7 +22,7 @@ def UserRegistr(BaseModel):
 
 # data required when login
 
-def UserLogin(BaseModel):
+class UserLogin(BaseModel):
 
     email: EmailStr
 
@@ -33,10 +33,10 @@ def UserLogin(BaseModel):
 
 # Data returned after successful registration
 
-def UserResponse(BaseModel):
+class UserResponse(BaseModel):
 
     id : int
-    fulname : str
+    full_name : str
     email: EmailStr
     role: str
     is_active: bool

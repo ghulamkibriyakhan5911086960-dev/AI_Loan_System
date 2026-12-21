@@ -33,7 +33,7 @@ engine = create_engine(
 # Create database session 
 
 SessionLocal = sessionmaker(
-    autocommit = True,
+    autocommit = False,
     autoflush= True,
     bind=engine
 )
