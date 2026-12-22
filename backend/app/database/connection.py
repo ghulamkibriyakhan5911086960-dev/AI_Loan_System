@@ -18,7 +18,7 @@ load_dotenv(BASE_DIR / ".env")
 
 DATABASE_URL = URL.create(
     drivername="postgresql+psycopg",
-    username="postgres",
+    username=os.getenv("DB_USER", "postgres"),
     password=os.getenv("DB_PASSWORD"),
     host=os.getenv("DB_HOST"),
     port=int(os.getenv("DB_PORT","5432")),
