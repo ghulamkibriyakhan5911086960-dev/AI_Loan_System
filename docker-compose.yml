@@ -1,0 +1,32 @@
+
+services:
+
+  # FastAPI backend
+  backend:
+    build:
+      context: ./backend
+    image: ai-loan-backend:1.0
+    container_name: ai-loan-backend
+
+    env_file:
+      - ./backend/.env
+
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: "5432"
+
+    ports:
+      - "8000:8000"
+
+  # React frontend
+  frontend:
+    build:
+      context: ./frontend
+    image: ai-loan-frontend:1.0
+    container_name: ai-loan-frontend
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - backend
